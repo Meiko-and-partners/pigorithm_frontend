@@ -1,7 +1,6 @@
 /** Maps backend enums to the design's badge tones, icons and labels. */
 import type {
-  CollarStatus,
-  GatewayStatus,
+  DevicePresence,
   MembershipStatus,
   PigSex,
   PigStatus,
@@ -24,11 +23,10 @@ export const PIG_STATUS: Record<PigStatus, StatusMeta> = {
   DECEASED: { tone: "mut", label: "Deceased", icon: "x-circle" },
 };
 
-/** Collar and gateway status share the same values. */
-export const DEVICE_STATUS: Record<CollarStatus | GatewayStatus, StatusMeta> = {
-  ACTIVE: { tone: "ok", label: "Active", icon: "check-circle" },
+/** Device presence as computed by the backend from the last report, not the stored status. */
+export const DEVICE_PRESENCE: Record<DevicePresence, StatusMeta> = {
+  ONLINE: { tone: "ok", label: "Online", icon: "check-circle" },
   OFFLINE: { tone: "err", label: "Offline", icon: "wifi-slash" },
-  INACTIVE: { tone: "mut", label: "Inactive", icon: "minus-circle" },
 };
 
 export const MEMBERSHIP_STATUS: Record<MembershipStatus, StatusMeta> = {

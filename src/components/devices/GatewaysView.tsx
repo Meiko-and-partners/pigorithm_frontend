@@ -9,15 +9,15 @@ import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCollars, useGateways } from "@/lib/api/useFarmData";
 import { formatRelative } from "@/lib/format";
-import { DEVICE_STATUS } from "@/lib/status";
+import { DEVICE_PRESENCE } from "@/lib/status";
 
 export function GatewaysView() {
   const gateways = useGateways();
   const collars = useCollars();
 
-  const collarCount = (gatewayId: string) =>
+  const collarCount = (gatewayRowId: string) =>
     collars.status === "success"
-      ? String(collars.data.filter((c) => c.gatewayId === gatewayId).length)
+      ? String(collars.data.filter((c) => c.gatewayId === gatewayRowId).length)
       : "—";
 
   return (
@@ -47,7 +47,7 @@ export function GatewaysView() {
       ) : (
         <div className="grid3">
           {gateways.data.map((g) => {
-            const meta = DEVICE_STATUS[g.status];
+            const meta = DEVICE_PRESENCE[g.presence];
             return (
               <Card key={g.id}>
                 <div className="cardhead">
@@ -70,8 +70,11 @@ export function GatewaysView() {
                 <DetailRow label="Last seen">
                   <span className="mono font-semibold">{formatRelative(g.lastSeenAt)}</span>
                 </DetailRow>
+                <DetailRow label="Last sync">
+                  <span className="mono font-semibold">{formatRelative(g.lastSyncAt)}</span>
+                </DetailRow>
                 <DetailRow label="Firmware">
-                  <span className="mono font-semibold">{g.firmwareVersion ?? "—"}</span>
+                  <span className="mono font-semibold">{g.gatewayVersion ?? g.firmwareVersion ?? "—"}</span>
                 </DetailRow>
                 <DetailRow label="Uptime (30d)">
                   <NotAvailable label="Not tracked by the API yet" />

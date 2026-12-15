@@ -37,7 +37,25 @@ const pig = {
   createdAt: "2026-10-01T00:00:00Z",
   updatedAt: "2026-10-01T00:00:00Z",
 };
-const collar = { id: "c1", gatewayId: "g1", collarCode: "DEMO-C001", status: "ACTIVE", firmwareVersion: "2.4.1" };
+const collar = {
+  id: "c1",
+  gatewayId: "g1",
+  collarCode: "DEMO-C001",
+  status: "ACTIVE",
+  firmwareVersion: "2.4.1",
+  label: null,
+  lastReportedAt: null,
+  presence: "OFFLINE",
+};
+const assignment = {
+  id: "a1",
+  collarId: "c1",
+  pigId: "p1",
+  pigTag: "PG-1001",
+  animalName: null,
+  from: "2026-10-02T08:00:00.000Z",
+  to: null,
+};
 
 describe("pig profile (role-based UI)", () => {
   beforeEach(() => {
@@ -58,9 +76,25 @@ describe("pig profile (role-based UI)", () => {
 
   it("shows the assigned collar to the farm owner", async () => {
     role = "OWNER";
-    backend.currentCollarForPig.mockResolvedValue({ id: "a1", collarId: "c1", pigId: "p1", assignedAt: "2026-10-02T00:00:00Z" });
+    backend.currentCollarForPig.mockResolvedValue(assignment);
     render(<PigProfileView pigId="p1" />);
     expect(await screen.findByText("Collar DEMO-C001")).toBeTruthy();
+    expect(screen.getByText("Oct 2, 2026")).toBeTruthy();
+    expect(screen.queryByText("Until")).toBeNull();
+    expect(screen.getByText("Never")).toBeTruthy();
+  });
+
+  it("shows the reported end of an assignment, the device label and the last report", async () => {
+    role = "OWNER";
+    backend.listCollars.mockResolvedValue([
+      { ...collar, label: "Collar 7", lastReportedAt: new Date(Date.now() - 5 * 60000).toISOString() },
+    ]);
+    backend.currentCollarForPig.mockResolvedValue({ ...assignment, to: "2026-12-31T12:00:00.000Z" });
+    render(<PigProfileView pigId="p1" />);
+    expect(await screen.findByText("Collar 7")).toBeTruthy();
+    expect(screen.getByText("Until")).toBeTruthy();
+    expect(screen.getByText("Dec 31, 2026")).toBeTruthy();
+    expect(screen.getByText("5m ago")).toBeTruthy();
   });
 
   it("does not request collar assignments for workers or vets", async () => {

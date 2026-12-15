@@ -10,15 +10,15 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { useCollars, useGateways } from "@/lib/api/useFarmData";
 import { formatCount, formatDate, percent } from "@/lib/format";
-import { DEVICE_STATUS } from "@/lib/status";
+import { DEVICE_PRESENCE } from "@/lib/status";
 
 export function DevicesView() {
   const collars = useCollars();
   const gateways = useGateways();
 
   const list = collars.status === "success" ? collars.data : [];
-  const active = list.filter((c) => c.status === "ACTIVE").length;
-  const offline = list.filter((c) => c.status === "OFFLINE").length;
+  const online = list.filter((c) => c.presence === "ONLINE").length;
+  const offline = list.length - online;
   const loaded = collars.status === "success";
   const gatewayCode = (id: string) =>
     gateways.status === "success" ? gateways.data.find((g) => g.id === id)?.gatewayCode : undefined;
@@ -37,11 +37,11 @@ export function DevicesView() {
 
       <div className="statgrid">
         <StatCard
-          label="Collars active"
+          label="Collars online"
           value={
             loaded ? (
               <>
-                {formatCount(active)}
+                {formatCount(online)}
                 <span className="text-base font-medium text-muted">/{formatCount(list.length)}</span>
               </>
             ) : (
@@ -50,7 +50,7 @@ export function DevicesView() {
           }
           icon="broadcast"
           tint="t-ok"
-          footer={<span className="muted">{loaded ? `${percent(active, list.length)}% active` : "Loading…"}</span>}
+          footer={<span className="muted">{loaded ? `${percent(online, list.length)}% online` : "Loading…"}</span>}
         />
         <StatCard label="Avg battery" value={<NotAvailable />} icon="battery-medium" tint="t-info" footer={<span className="muted">Needs telemetry data</span>} />
         <StatCard label="Firmware current" value={<NotAvailable />} icon="arrow-square-up" tint="t-rose" footer={<span className="muted">No firmware release data</span>} />
@@ -78,7 +78,7 @@ export function DevicesView() {
       ) : (
         <div className="devgrid">
           {list.map((c) => {
-            const meta = DEVICE_STATUS[c.status];
+            const meta = DEVICE_PRESENCE[c.presence];
             return (
               <div className="devcard card" key={c.id}>
                 <div className="devhead">
@@ -89,6 +89,7 @@ export function DevicesView() {
                     <div className="min-w-0">
                       <div className="mono truncate font-semibold">{c.collarCode}</div>
                       <div className="muted truncate text-xs">
+                        {c.label ? `${c.label} · ` : ""}
                         {c.serialNumber ? `S/N ${c.serialNumber}` : "No serial number"}
                       </div>
                     </div>

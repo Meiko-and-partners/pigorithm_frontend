@@ -11,7 +11,7 @@ import { ViewAllLink } from "@/components/ui/ViewAllLink";
 import { useCollars, useGateways, usePigs } from "@/lib/api/useFarmData";
 import { useFarmContext } from "@/lib/auth/AuthProvider";
 import { formatCount, formatLongDate, formatRelative, percent } from "@/lib/format";
-import { DEVICE_STATUS } from "@/lib/status";
+import { DEVICE_PRESENCE } from "@/lib/status";
 
 export function DashboardView() {
   const { farm } = useFarmContext();
@@ -20,12 +20,12 @@ export function DashboardView() {
   const gateways = useGateways();
 
   const activePigs = pigs.status === "success" ? pigs.data.filter((p) => p.status === "ACTIVE") : [];
-  const activeCollars =
-    collars.status === "success" ? collars.data.filter((c) => c.status === "ACTIVE").length : null;
+  const onlineCollars =
+    collars.status === "success" ? collars.data.filter((c) => c.presence === "ONLINE").length : null;
 
   const summary =
-    gateways.status === "success" && activeCollars !== null
-      ? ` — ${gateways.data.length} ${gateways.data.length === 1 ? "gateway" : "gateways"}, ${formatCount(activeCollars)} active collars`
+    gateways.status === "success" && onlineCollars !== null
+      ? ` — ${gateways.data.length} ${gateways.data.length === 1 ? "gateway" : "gateways"}, ${formatCount(onlineCollars)} online collars`
       : "";
 
   return (
@@ -99,9 +99,9 @@ export function DashboardView() {
             <EmptyState icon="wifi-high" title="No gateways yet" text="Gateways appear here once they register with the farm's API key." />
           ) : (
             gateways.data.map((g) => {
-              const meta = DEVICE_STATUS[g.status];
+              const meta = DEVICE_PRESENCE[g.presence];
               const own = collars.data.filter((c) => c.gatewayId === g.id);
-              const online = own.filter((c) => c.status === "ACTIVE").length;
+              const online = own.filter((c) => c.presence === "ONLINE").length;
               return (
                 <div key={g.id} className="border-b border-line2 py-3">
                   <div className="mb-[9px] flex items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export function DashboardView() {
                     <ProgressBar
                       percent={percent(online, own.length)}
                       color={`var(--${meta.tone === "mut" ? "muted2" : meta.tone})`}
-                      label={`${g.gatewayCode}: active collars`}
+                      label={`${g.gatewayCode}: online collars`}
                     />
                     <div className="mono whitespace-nowrap text-[12.5px] text-muted">
                       {online}/{own.length} collars

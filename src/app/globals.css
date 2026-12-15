@@ -1323,6 +1323,62 @@
     margin: 0;
     padding-left: 16px;
   }
+  .btn-danger {
+    background: var(--err);
+  }
+  .btn-danger:hover {
+    background: var(--err);
+    filter: brightness(0.92);
+  }
+  .dialogscrim {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(17, 24, 39, 0.45);
+  }
+  .dialog {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(17, 24, 39, 0.2);
+  }
+  .dialog:focus {
+    outline: none;
+  }
+  .dialogactions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .dialogactions .btn-block {
+    width: auto;
+    padding: 9px 15px;
+  }
+  .keyrow {
+    display: flex;
+    gap: 8px;
+  }
+  .keyrow .input {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  @media (max-width: 479px) {
+    .keyrow {
+      flex-direction: column;
+    }
+    .dialogactions > * {
+      flex: 1;
+      justify-content: center;
+    }
+  }
   .btn-block {
     width: 100%;
     justify-content: center;

@@ -16,7 +16,7 @@ import { useCollars } from "@/lib/api/useFarmData";
 import { useFarmContext } from "@/lib/auth/AuthProvider";
 import { formatDate, formatRelative } from "@/lib/format";
 import { canViewCollarAssignments } from "@/lib/permissions";
-import { DEVICE_STATUS, SEX_LABEL } from "@/lib/status";
+import { DEVICE_PRESENCE, SEX_LABEL } from "@/lib/status";
 import { PigStatusBadge } from "./PigBits";
 
 export function PigProfileView({ pigId }: { pigId: string }) {
@@ -175,7 +175,7 @@ function AssignedDevice({ pigId }: { pigId: string }) {
     body = <ErrorState error={collars.error} onRetry={collars.reload} />;
   } else {
     const collar = collars.data.find((c) => c.id === assignment.data.collarId);
-    const meta = collar ? DEVICE_STATUS[collar.status] : null;
+    const meta = collar ? DEVICE_PRESENCE[collar.presence] : null;
     body = (
       <>
         <div className="mb-4 flex items-center gap-3">
@@ -184,6 +184,7 @@ function AssignedDevice({ pigId }: { pigId: string }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="mono font-semibold">Collar {collar?.collarCode ?? "(removed)"}</div>
+            {collar?.label && <div className="muted text-[12.5px]">{collar.label}</div>}
             <div className="muted text-[12.5px]">
               {collar?.hardwareVersion ? `HW ${collar.hardwareVersion} · ` : ""}
               FW {collar?.firmwareVersion ?? "unknown"}
@@ -196,8 +197,13 @@ function AssignedDevice({ pigId }: { pigId: string }) {
           )}
         </div>
         <DetailRow label="Assigned">
-          <span className="mono font-semibold">{formatDate(assignment.data.assignedAt)}</span>
+          <span className="mono font-semibold">{formatDate(assignment.data.from)}</span>
         </DetailRow>
+        {assignment.data.to && (
+          <DetailRow label="Until">
+            <span className="mono font-semibold">{formatDate(assignment.data.to)}</span>
+          </DetailRow>
+        )}
         <DetailRow label="Battery">
           <NotAvailable label="Needs telemetry data" />
         </DetailRow>
@@ -205,7 +211,11 @@ function AssignedDevice({ pigId }: { pigId: string }) {
           <NotAvailable label="Needs telemetry data" />
         </DetailRow>
         <DetailRow label="Last sync">
-          <NotAvailable label="Needs telemetry data" />
+          {collar ? (
+            <span className="mono font-semibold">{formatRelative(collar.lastReportedAt)}</span>
+          ) : (
+            <NotAvailable label="Needs telemetry data" />
+          )}
         </DetailRow>
       </>
     );

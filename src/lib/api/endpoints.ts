@@ -1,7 +1,9 @@
 import type { ApiClient } from "./client";
 import type {
+  ApiKey,
   Collar,
   CollarAssignment,
+  CreatedApiKey,
   CreateFarmRequest,
   Farm,
   Gateway,
@@ -46,6 +48,18 @@ export function endpoints(client: ApiClient) {
         `${farm(farmId)}/collar-assignments/pig/${encodeURIComponent(pigId)}/current`,
         { signal },
       ),
+
+    /** OWNER only; returns active keys, newest first. */
+    listApiKeys: (farmId: string, signal?: AbortSignal) =>
+      client.request<ApiKey[]>(`${farm(farmId)}/api-keys`, { signal }),
+    /** OWNER only; `plainKey` is returned in this response only. */
+    createApiKey: (farmId: string, name: string) =>
+      client.request<CreatedApiKey>(`${farm(farmId)}/api-keys`, { method: "POST", body: { name } }),
+    /** OWNER only; 204 on success, 409 when already revoked. */
+    revokeApiKey: (farmId: string, apiKeyId: string) =>
+      client.request<void>(`${farm(farmId)}/api-keys/${encodeURIComponent(apiKeyId)}`, {
+        method: "DELETE",
+      }),
   };
 }
 

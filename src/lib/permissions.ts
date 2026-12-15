@@ -14,3 +14,8 @@ export function canViewCollarAssignments(role: Role | null): boolean {
 export function canSeeAllMembers(role: Role | null): boolean {
   return role === "OWNER";
 }
+
+/** /farms/:farmId/api-keys (list, create, revoke) is OWNER-only. */
+export function canManageApiKeys(role: Role | null): boolean {
+  return role === "OWNER";
+}

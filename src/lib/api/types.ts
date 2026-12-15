@@ -9,6 +9,8 @@ export type FarmStatus = "ACTIVE" | "INACTIVE";
 export type MembershipStatus = "ACTIVE" | "INACTIVE";
 export type GatewayStatus = "ACTIVE" | "INACTIVE" | "OFFLINE";
 export type CollarStatus = "ACTIVE" | "INACTIVE" | "OFFLINE";
+/** Computed by the backend from the device's last report (DEVICE_PRESENCE_THRESHOLD_MS). */
+export type DevicePresence = "ONLINE" | "OFFLINE";
 export type PigStatus = "ACTIVE" | "SOLD" | "DECEASED";
 export type PigSex = "MALE" | "FEMALE";
 
@@ -127,13 +129,19 @@ export interface Collar {
   manufacturedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Device label as reported by the gateway. */
+  label: string | null;
+  /** Server time the gateway last reported this collar. */
+  lastReportedAt: string | null;
+  batteryUpdatedAt: string | null;
+  presence: DevicePresence;
 }
 
 /** GET /farms/:farmId/gateways */
 export interface Gateway {
   id: string;
   farmId: string;
-  /** Hardware-reported, globally unique identifier. */
+  /** Public gateway identifier issued by the backend at registration. Collar.gatewayId refers to Gateway.id, not this. */
   gatewayId: string;
   gatewayCode: string;
   serialNumber: string | null;
@@ -142,15 +150,49 @@ export interface Gateway {
   lastSeenAt: string | null;
   createdAt: string;
   updatedAt: string;
+  installId: string | null;
+  localFarmId: string | null;
+  farmName: string | null;
+  gatewayVersion: string | null;
+  reportedSchemaVersion: string | null;
+  hardwareModel: string | null;
+  hardwareSerial: string | null;
+  timezone: string | null;
+  reportedCollarCount: number | null;
+  reportedEnvironmentModuleCount: number | null;
+  reportedRegisteredAt: string | null;
+  lastRegisteredAt: string | null;
+  /** Server time of the last accepted sync. */
+  lastSyncAt: string | null;
+  presence: DevicePresence;
 }
 
-/** GET /farms/:farmId/collar-assignments/pig/:pigId/current (OWNER only) */
+/** GET /farms/:farmId/collar-assignments/pig/:pigId/current (gateway-reported assignment) */
 export interface CollarAssignment {
   id: string;
   collarId: string;
-  pigId: string;
-  assignedBy: string;
-  assignedAt: string;
-  removedAt: string | null;
-  reason: string | null;
+  pigId: string | null;
+  pigTag: string | null;
+  animalName: string | null;
+  from: string;
+  to: string | null;
+}
+
+/** GET /farms/:farmId/api-keys (OWNER only; the backend lists only non-revoked keys) */
+export interface ApiKey {
+  id: string;
+  name: string;
+  /** Public prefix of the key (the part before "_"). */
+  identifier: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+}
+
+/** POST /farms/:farmId/api-keys — the only response that ever contains the full key. */
+export interface CreatedApiKey {
+  id: string;
+  name: string;
+  plainKey: string;
+  createdAt: string;
 }

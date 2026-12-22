@@ -78,7 +78,7 @@ export function PigsView() {
           <ErrorState error={pigs.error} onRetry={pigs.reload} />
         ) : shown.length === 0 ? (
           <EmptyState
-            icon="scan"
+            icon="pig"
             title={all.length === 0 ? "No pigs yet" : `No ${active.label.toLowerCase()} pigs`}
             text={
               all.length === 0

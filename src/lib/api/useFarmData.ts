@@ -19,3 +19,10 @@ export function useGateways() {
   const { farm } = useFarmContext();
   return useApiQuery(`${farm.id}:gateways`, (signal) => backend.listGateways(farm.id, signal));
 }
+
+export function useEnvironmentModules() {
+  const { farm } = useFarmContext();
+  return useApiQuery(`${farm.id}:environment-modules`, (signal) =>
+    backend.listEnvironmentModules(farm.id, signal),
+  );
+}

@@ -48,7 +48,7 @@ export function DevicesView() {
               <NotAvailable label="Loading" />
             )
           }
-          icon="broadcast"
+          icon="collar"
           tint="t-ok"
           footer={<span className="muted">{loaded ? `${percent(online, list.length)}% online` : "Loading…"}</span>}
         />
@@ -73,7 +73,7 @@ export function DevicesView() {
         </Card>
       ) : list.length === 0 ? (
         <Card>
-          <EmptyState icon="cpu" title="No collars yet" text="Collars are registered automatically when a gateway first syncs their data." />
+          <EmptyState icon="collar" title="No collars yet" text="Collars are registered automatically when a gateway first syncs their data." />
         </Card>
       ) : (
         <div className="devgrid">
@@ -84,7 +84,7 @@ export function DevicesView() {
                 <div className="devhead">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="staticon t-rose size-10 text-xl">
-                      <Icon name="cpu" />
+                      <Icon name="collar" />
                     </div>
                     <div className="min-w-0">
                       <div className="mono truncate font-semibold">{c.collarCode}</div>

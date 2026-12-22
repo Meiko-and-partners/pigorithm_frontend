@@ -9,7 +9,7 @@ export type FarmStatus = "ACTIVE" | "INACTIVE";
 export type MembershipStatus = "ACTIVE" | "INACTIVE";
 export type GatewayStatus = "ACTIVE" | "INACTIVE" | "OFFLINE";
 export type CollarStatus = "ACTIVE" | "INACTIVE" | "OFFLINE";
-/** Computed by the backend from the device's last report (DEVICE_PRESENCE_THRESHOLD_MS). */
+/** Computed by the backend from the device's last report (DEVICE_THRESHOLD_M, in minutes). */
 export type DevicePresence = "ONLINE" | "OFFLINE";
 export type PigStatus = "ACTIVE" | "SOLD" | "DECEASED";
 export type PigSex = "MALE" | "FEMALE";
@@ -134,6 +134,24 @@ export interface Collar {
   /** Server time the gateway last reported this collar. */
   lastReportedAt: string | null;
   batteryUpdatedAt: string | null;
+  presence: DevicePresence;
+}
+
+/** GET /farms/:farmId/environment-modules[/:id] (read-only; label and location come from the gateway) */
+export interface EnvironmentModule {
+  id: string;
+  farmId: string;
+  gatewayId: string;
+  deviceUid: string;
+  moduleCode: string;
+  label: string | null;
+  location: string | null;
+  firmwareVersion: string | null;
+  batteryUpdatedAt: string | null;
+  /** Sync time (gateway clock) of the last batch that reported this module. */
+  lastReportedAt: string;
+  createdAt: string;
+  updatedAt: string;
   presence: DevicePresence;
 }
 

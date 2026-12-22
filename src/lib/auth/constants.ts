@@ -20,6 +20,7 @@ export const PROTECTED_PATH_PREFIXES = [
   "/pigs",
   "/devices",
   "/gateways",
+  "/environment",
   "/alerts",
   "/medical",
   "/users",

@@ -23,6 +23,7 @@ export const config = {
     "/pigs/:path*",
     "/devices/:path*",
     "/gateways/:path*",
+    "/environment/:path*",
     "/alerts/:path*",
     "/medical/:path*",
     "/users/:path*",

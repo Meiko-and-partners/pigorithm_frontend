@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, LoadingRows, NotAvailable } from "@/components/
 import { DetailRow } from "@/components/ui/DetailRow";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { TruncatedValue } from "@/components/ui/TruncatedValue";
 import { useCollars, useGateways } from "@/lib/api/useFarmData";
 import { formatRelative } from "@/lib/format";
 import { DEVICE_PRESENCE } from "@/lib/status";
@@ -45,11 +46,11 @@ export function GatewaysView() {
           <EmptyState icon="wifi-high" title="No gateways yet" text="A gateway appears here after it registers with the farm's API key." />
         </Card>
       ) : (
-        <div className="grid3">
+        <div className="devgrid">
           {gateways.data.map((g) => {
             const meta = DEVICE_PRESENCE[g.presence];
             return (
-              <Card key={g.id}>
+              <Card key={g.id} className="devcard">
                 <div className="cardhead">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="staticon t-rose size-[42px] text-[21px]">
@@ -74,7 +75,11 @@ export function GatewaysView() {
                   <span className="mono font-semibold">{formatRelative(g.lastSyncAt)}</span>
                 </DetailRow>
                 <DetailRow label="Firmware">
-                  <span className="mono font-semibold">{g.gatewayVersion ?? g.firmwareVersion ?? "—"}</span>
+                  {g.gatewayVersion ?? g.firmwareVersion ? (
+                    <TruncatedValue value={(g.gatewayVersion ?? g.firmwareVersion) as string} label="firmware version" />
+                  ) : (
+                    <span className="mono font-semibold">—</span>
+                  )}
                 </DetailRow>
                 <DetailRow label="Uptime (30d)">
                   <NotAvailable label="Not tracked by the API yet" />

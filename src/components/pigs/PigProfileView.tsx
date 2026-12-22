@@ -49,7 +49,7 @@ export function PigProfileView({ pigId }: { pigId: string }) {
         {backLink}
         <Card>
           {missing ? (
-            <EmptyState icon="scan" title="Pig not found" text={`No pig with this ID exists on ${farm.name}.`} />
+            <EmptyState icon="pig" title="Pig not found" text={`No pig with this ID exists on ${farm.name}.`} />
           ) : (
             <ErrorState error={pig.error} onRetry={pig.reload} />
           )}
@@ -77,7 +77,7 @@ function PigProfile({ pig }: { pig: Pig }) {
       <div className="pagehead">
         <div className="profhead">
           <div className="pigavatar">
-            <Icon name="scan" />
+            <Icon name="pig" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-3">
@@ -167,7 +167,7 @@ function AssignedDevice({ pigId }: { pigId: string }) {
   } else if (assignment.status === "error") {
     body =
       assignment.error instanceof ApiError && assignment.error.kind === "not_found" ? (
-        <EmptyState icon="cpu" title="No collar assigned" text="This pig has no active collar assignment." />
+        <EmptyState icon="collar" title="No collar assigned" text="This pig has no active collar assignment." />
       ) : (
         <ErrorState error={assignment.error} onRetry={assignment.reload} />
       );
@@ -180,7 +180,7 @@ function AssignedDevice({ pigId }: { pigId: string }) {
       <>
         <div className="mb-4 flex items-center gap-3">
           <div className="staticon t-rose size-11 text-[22px]">
-            <Icon name="cpu" />
+            <Icon name="collar" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="mono font-semibold">Collar {collar?.collarCode ?? "(removed)"}</div>

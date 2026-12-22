@@ -5,6 +5,7 @@ import type {
   CollarAssignment,
   CreatedApiKey,
   CreateFarmRequest,
+  EnvironmentModule,
   Farm,
   Gateway,
   Membership,
@@ -42,6 +43,13 @@ export function endpoints(client: ApiClient) {
       client.request<Collar[]>(`${farm(farmId)}/collars`, { signal }),
     listGateways: (farmId: string, signal?: AbortSignal) =>
       client.request<Gateway[]>(`${farm(farmId)}/gateways`, { signal }),
+    listEnvironmentModules: (farmId: string, signal?: AbortSignal) =>
+      client.request<EnvironmentModule[]>(`${farm(farmId)}/environment-modules`, { signal }),
+    getEnvironmentModule: (farmId: string, moduleId: string, signal?: AbortSignal) =>
+      client.request<EnvironmentModule>(
+        `${farm(farmId)}/environment-modules/${encodeURIComponent(moduleId)}`,
+        { signal },
+      ),
     /** OWNER only; 404 when the pig has no active collar. */
     currentCollarForPig: (farmId: string, pigId: string, signal?: AbortSignal) =>
       client.request<CollarAssignment>(

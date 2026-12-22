@@ -49,7 +49,7 @@ export function DashboardView() {
         <StatCard
           label="Pigs monitored"
           value={pigs.status === "success" ? formatCount(activePigs.length) : <NotAvailable label="Loading" />}
-          icon="scan"
+          icon="pig"
           tint="t-rose"
           footer={
             <span className="muted">

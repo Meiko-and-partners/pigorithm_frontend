@@ -22,9 +22,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: "Livestock",
     items: [
-      { key: "pigs", label: "Pigs", href: "/pigs", icon: "scan" },
-      { key: "devices", label: "Collars", href: "/devices", icon: "broadcast" },
-      { key: "gateways", label: "Gateways", href: "/gateways", icon: "wifi-high" },
+      { key: "pigs", label: "Pigs", href: "/pigs", icon: "pig" },
+      { key: "devices", label: "Collars", href: "/devices", icon: "collar" },
+      { key: "gateways", label: "Gateways", href: "/gateways", icon: "broadcast" },
+      { key: "environment", label: "Environment Modules", href: "/environment", icon: "thermometer" },
     ],
   },
   {
